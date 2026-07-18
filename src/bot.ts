@@ -6,7 +6,17 @@ import { createBot, type BotContext } from "./toolkit/index.js";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  step?: string;
+  cart?: Array<{ productId: string; name: string; price: number; qty: number }>;
+  checkoutStep?: string;
+  shippingAddress?: string;
+  contactPhone?: string;
+  deliveryMethod?: string;
+  searchQuery?: string;
+  currentCategoryId?: string;
+  currentProductId?: string;
+  currentOrderId?: string;
+  adminGroupId?: number;
 }
 
 export type Ctx = BotContext<Session>;

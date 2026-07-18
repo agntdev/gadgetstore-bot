@@ -1,19 +1,65 @@
 [
   {
-    "name": "Browse Categories",
+    "name": "Browse Categories shows category list",
     "steps": [
       {
+        "send": { "callback": "browse:categories" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "View product categories"
+              "text": "🏷️ Pick a category to browse:"
             }
           }
-        ],
-        "send": {
-          "callback": "browse:categories"
-        }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "selecting a category shows its products",
+    "steps": [
+      {
+        "send": { "callback": "browse:cat:phones" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "📦 Phones"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "viewing a product shows its details",
+    "steps": [
+      {
+        "send": { "callback": "browse:prod:phone-001" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "*Galaxy Ultra X*\n\n6.8\" AMOLED display, 200MP camera, 5000mAh battery. Flagship performance in a sleek design.\n\n💰 $1199.99\n📦 ✅ In stock"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "out-of-stock product shows no add-to-cart button",
+    "steps": [
+      {
+        "send": { "callback": "browse:prod:laptop-003" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "*ROG Zephyrus G14*\n\n14\" 165Hz, Ryzen 9, RTX 4070. Gaming power in a portable form.\n\n💰 $1599.99\n📦 ❌ Out of stock"
+            }
+          }
+        ]
       }
     ]
   }

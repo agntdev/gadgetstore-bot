@@ -1,19 +1,17 @@
 [
   {
-    "name": "Search",
+    "name": "Search prompts for keywords",
     "steps": [
       {
+        "send": { "callback": "search:start" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Search products by keywords"
+              "text": "🔎 What are you looking for? Type a keyword to search our catalog."
             }
           }
-        ],
-        "send": {
-          "callback": "search:start"
-        }
+        ]
       }
     ]
   }
