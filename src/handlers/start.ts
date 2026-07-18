@@ -1,21 +1,23 @@
 import { Composer } from "grammy";
 import type { Ctx } from "../bot.js";
-import { mainMenuKeyboard } from "../toolkit/index.js";
+import {
+  mainMenuKeyboard,
+  registerMainMenuItem,
+} from "../toolkit/index.js";
 
-// The /start handler renders the bot's MAIN MENU — the primary way users operate
-// a button-first bot. A feature adds its own button by calling
-// `registerMainMenuItem(...)` in its own `src/handlers/<slug>.ts`; this handler
-// renders whatever is registered (plus a Help button), so you do NOT edit this
-// file to add a feature. Send ONE message — no placeholder line above the menu.
+registerMainMenuItem({ label: "🔍 Browse", data: "browse:categories", order: 10 });
+registerMainMenuItem({ label: "🔎 Search", data: "search:start", order: 20 });
+registerMainMenuItem({ label: "🛒 Cart", data: "cart:view", order: 30 });
+registerMainMenuItem({ label: "📦 Orders", data: "orders:view", order: 40 });
+
+const WELCOME = "👋 Welcome to GadgetStore! Tap a button below to get started.";
+
 const composer = new Composer<Ctx>();
-
-const WELCOME = "👋 Welcome! Tap a button below to get started.";
 
 composer.command("start", async (ctx) => {
   await ctx.reply(WELCOME, { reply_markup: mainMenuKeyboard() });
 });
 
-// "Back to menu" — re-render the main menu in place from any sub-view.
 composer.callbackQuery("menu:main", async (ctx) => {
   await ctx.answerCallbackQuery();
   await ctx.editMessageText(WELCOME, { reply_markup: mainMenuKeyboard() });

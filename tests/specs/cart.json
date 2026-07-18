@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Cart shows empty state",
+    "steps": [
+      {
+        "send": { "callback": "cart:view" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "🛒 Your cart is empty — tap 🔍 Browse to find something you like."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Adding product to cart",
+    "steps": [
+      {
+        "send": { "callback": "browse:categories" },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "browse:cat:phones" },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "browse:prod:phone-001" },
+        "expect": [{ "method": "sendMessage" }]
+      },
+      {
+        "send": { "callback": "cart:add:phone-001" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "✅ Added Galaxy Ultra X to your cart."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
